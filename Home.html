@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEMOVIK ENTERPRISE - Premium Products Online | Fast Delivery</title>
+    <link rel="stylesheet" href="Home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="nav-logo">
+                <a href="Home.html"><img src="CEMO logo.png" alt="CEMOVIK ENTERPRISE" class="logo-img"> CEMOVIK ENTERPRISE</a>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-bar" placeholder="Search products...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="nav-menu">
+                <a href="Home.html" class="nav-link">Home</a>
+                <div class="nav-dropdown">
+                    <a href="#" class="nav-link">Categories <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#" data-category="beauty">Beauty and Body Care</a>
+                        <a href="#" data-category="toiletries">Toiletries</a>
+                        <a href="#" data-category="alcohol">Alcohol</a>
+                        <a href="#" data-category="groceries">Groceries</a>
+                        <a href="#" data-category="ladies_wear">Ladies Wears</a>
+                        <a href="#" data-category="coolers">Chest Coolers</a>
+                        <a href="#" data-category="building">Building Materials</a>
+                        <a href="#" data-category="wigs">Wig Specialist</a>
+                    </div>
+                </div>
+                <a href="Signup/login.html" class="nav-link">Account</a>
+                <a href="delivery.html" class="nav-link">Delivery</a>
+                <a href="cart.html" class="nav-link cart-link"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count" id="cartCount">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Promotional Banner -->
+    <div class="promo-banner">
+        <p>
+            <i class="fas fa-truck"></i> Fast Delivery Available | <i class="fas fa-clock"></i> Express delivery nationwide
+            <br>
+            <i class="fas fa-envelope"></i> <a href="mailto:cemovikent@gmail.com">cemovikent@gmail.com</a> |
+            <i class="fas fa-phone"></i> <a href="tel:+233598868299">+233 598 868 299</a> |
+            <i class="fab fa-whatsapp"></i> <a href="https://wa.me/233598868299?text=Hello%20%F0%9F%98%8A" target="_blank">WhatsApp</a>
+        </p>
+    </div>
+
+    <!-- Hero Section with Banner -->
+    <section class="hero" style="background: url('CEMOVIK des/cropcover2.jpg') center/cover no-repeat;">
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Your World Of Essentials, Delivered Nationwide</h1>
+                    <p>Shop for your very own essential products at your convenience and delivered to your doorstep</p>
+                    <div class="hero-search">
+                        <input type="text" placeholder="Search our premium collection...">
+                        <button><i class="fas fa-search"></i> Search</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slideshow Section -->
+    <section class="slideshow-section">
+        <div class="container-main">
+            <h2>Featured Collections</h2>
+            <div class="slideshow-container">
+                <div class="slide fade" style="display: block;">
+                    <img src="CEMOVIK des/Beverage1.jpg" alt="Beverages">
+                    <div class="slide-caption">Premium Beverages</div>
+                </div>
+                <div class="slide fade">
+                    <img src="CEMOVIK des/BiscuitS2.jpg" alt="Biscuits">
+                    <div class="slide-caption">Fresh Biscuits & Snacks</div>
+                </div>
+                <div class="slide fade">
+                    <img src="CEMOVIK des/Baby_formula.jpg" alt="Baby Products">
+                    <div class="slide-caption">Baby Nutrition</div>
+                </div>
+                <div class="slide fade">
+                    <img src="CEMOVIK des/OREO1.jpg" alt="OREO">
+                    <div class="slide-caption">Popular Brands</div>
+                </div>
+                <div class="slide fade">
+                    <img src="CEMOVIK des/Almond.jpg" alt="Almonds">
+                    <div class="slide-caption">Nuts & Seeds</div>
+                </div>
+                <div class="slide fade">
+                    <img src="CEMOVIK des/choco1.jpg" alt="Chocolate">
+                    <div class="slide-caption">Sweet Treats</div>
+                </div>
+                
+                <a class="prev" onclick="changeSlide(-1)">&#10094;</a>
+                <a class="next" onclick="changeSlide(1)">&#10095;</a>
+                
+                <div class="dots-container">
+                    <span class="dot" onclick="currentSlide(1)"></span>
+                    <span class="dot" onclick="currentSlide(2)"></span>
+                    <span class="dot" onclick="currentSlide(3)"></span>
+                    <span class="dot" onclick="currentSlide(4)"></span>
+                    <span class="dot" onclick="currentSlide(5)"></span>
+                    <span class="dot" onclick="currentSlide(6)"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter & Sort Section -->
+    <section class="filters-section">
+        <div class="container-main">
+            <div class="filters-wrapper">
+                <div class="filter-group">
+                    <label>Categories:</label>
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="beauty">Beauty and Body Care</option>
+                        <option value="toiletries">Toiletries</option>
+                        <option value="alcohol">Alcohol</option>
+                        <option value="groceries">Groceries</option>
+                        <option value="ladies_wear">Ladies Wears</option>
+                        <option value="coolers">Chest Coolers</option>
+                        <option value="building">Building Materials</option>
+                        <option value="wigs">Wig Specialist</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Sort By:</label>
+                    <select id="sortFilter">
+                        <option value="popular">Most Popular</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="newest">Newest Arrivals</option>
+                    </select>
+                </div>
+
+                <button class="btn-filter-reset" onclick="resetFilters()">Reset Filters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="featured-categories">
+        <div class="container-main">
+            <h2>Explore Our Collections</h2>
+            <div class="categories-grid">
+                <div class="category-card" data-cat="beauty">
+                    <div class="category-icon">✨</div>
+                    <h3>Beauty and Body Care</h3>
+                    <p>50+ items</p>
+                </div>
+                <div class="category-card" data-cat="toiletries">
+                    <div class="category-icon">🧴</div>
+                    <h3>Toiletries</h3>
+                    <p>45+ items</p>
+                </div>
+                <div class="category-card" data-cat="alcohol">
+                    <div class="category-icon">🥃</div>
+                    <h3>Alcohol</h3>
+                    <p>30+ items</p>
+                </div>
+                <div class="category-card" data-cat="groceries">
+                    <div class="category-icon">🛒</div>
+                    <h3>Groceries</h3>
+                    <p>60+ items</p>
+                </div>
+                <div class="category-card" data-cat="ladies_wear">
+                    <div class="category-icon">👗</div>
+                    <h3>Ladies Wears</h3>
+                    <p>80+ items</p>
+                </div>
+                <div class="category-card" data-cat="coolers">
+                    <div class="category-icon">🧊</div>
+                    <h3>Chest Coolers</h3>
+                    <p>40+ items</p>
+                </div>
+                <div class="category-card" data-cat="building">
+                    <div class="category-icon">🏗️</div>
+                    <h3>Building Materials</h3>
+                    <p>70+ items</p>
+                </div>
+                <div class="category-card" data-cat="wigs">
+                    <div class="category-icon">👩</div>
+                    <h3>Wig Specialist</h3>
+                    <p>55+ items</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container-main">
+            <h2>All Products</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container-main">
+            <h2>Why Choose CEMOVIK ENTERPRISE?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Fast Worldwide Delivery</h3>
+                    <p>Quick and reliable delivery to your location</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-star"></i>
+                    <h3>Premium Quality</h3>
+                    <p>Carefully curated products from trusted suppliers</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-tag"></i>
+                    <h3>Competitive Pricing</h3>
+                    <p>Best value for money on quality products</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-lock"></i>
+                    <h3>Secure Payments</h3>
+                    <p>Multiple safe payment methods available</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-undo"></i>
+                    <h3>Easy Returns</h3>
+                    <p>30-day hassle-free return guarantee</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>Expert Support</h3>
+                    <p>Dedicated customer service team available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container-main">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>CEMOVIK ENTERPRISE</h4>
+                    <p>Your trusted online marketplace for premium products. Quality and reliability delivered everywhere.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Track Order</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: cemovikent@gmail.com</p>
+                    <p>Phone: +233598868299</p>
+                    <p>Hours: Available 24/7</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CEMOVIK ENTERPRISE. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

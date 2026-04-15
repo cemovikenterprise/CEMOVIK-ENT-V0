@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | CEMOVIK ENTERPRISE</title>
+    <link rel="stylesheet" href="Home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .checkout-form {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 2rem;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .form-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 255, 0, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .payment-option {
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .payment-option:hover {
+            border-color: var(--primary-color);
+            background: var(--light-color);
+        }
+
+        .payment-option input[type="radio"] {
+            margin-right: 0.5rem;
+        }
+
+        .payment-option.selected {
+            border-color: var(--primary-color);
+            background: rgba(0, 255, 0, 0.1);
+        }
+
+        .order-summary {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 2rem;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .summary-item.total {
+            border-top: 2px solid var(--border-color);
+            border-bottom: none;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+        }
+
+        .place-order-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .place-order-btn:hover {
+            background: var(--secondary-color);
+        }
+
+        .place-order-btn:disabled {
+            background: var(--gray-color);
+            cursor: not-allowed;
+        }
+
+        .delivery-info {
+            background: var(--light-color);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .delivery-info i {
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary {
+                position: static;
+            }
+
+            .form-row,
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="nav-logo">
+                <a href="Home.html"><img src="CEMO logo.png" alt="CEMOVIK ENTERPRISE" class="logo-img"> CEMOVIK ENTERPRISE</a>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-bar" placeholder="Search products...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="nav-menu">
+                <a href="Home.html" class="nav-link">Home</a>
+                <div class="nav-dropdown">
+                    <a href="#" class="nav-link">Categories <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#" data-category="beauty">Beauty and Body Care</a>
+                        <a href="#" data-category="toiletries">Toiletries</a>
+                        <a href="#" data-category="alcohol">Alcohol</a>
+                        <a href="#" data-category="groceries">Groceries</a>
+                        <a href="#" data-category="ladies_wear">Ladies Wears</a>
+                        <a href="#" data-category="coolers">Chest Coolers</a>
+                        <a href="#" data-category="building">Building Materials</a>
+                        <a href="#" data-category="wigs">Wig Specialist</a>
+                    </div>
+                </div>
+                <a href="Signup/login.html" class="nav-link">Account</a>
+                <a href="delivery.html" class="nav-link">Delivery</a>
+                <a href="cart.html" class="nav-link cart-link"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count" id="cartCount">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Promo Banner -->
+    <div class="promo-banner">
+        <p>
+            <i class="fas fa-truck"></i> Fast Delivery Available | <i class="fas fa-clock"></i> Express delivery nationwide
+            <br>
+            <i class="fas fa-envelope"></i> <a href="mailto:cemovikent@gmail.com">cemovikent@gmail.com</a> |
+            <i class="fas fa-phone"></i> <a href="tel:+233598868299">+233 598 868 299</a> |
+            <i class="fab fa-whatsapp"></i> <a href="https://wa.me/233598868299?text=Hello%20%F0%9F%98%8A" target="_blank">WhatsApp</a>
+        </p>
+    </div>
+
+    <!-- Page Title -->
+    <section style="background: var(--light-color); padding: 2rem 0; border-bottom: 1px solid var(--border-color);">
+        <div class="container-main">
+            <h1 style="font-size: 2rem; margin: 0;"><i class="fas fa-credit-card"></i> Checkout</h1>
+        </div>
+    </section>
+
+    <!-- Checkout Content -->
+    <div class="container-main" style="padding: 2rem 0;">
+        <div class="checkout-container">
+            <!-- Checkout Form -->
+            <form class="checkout-form" id="checkoutForm">
+                <!-- Delivery Address -->
+                <div class="form-section">
+                    <h3><i class="fas fa-map-marker-alt"></i> Delivery Address</h3>
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" name="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Address *</label>
+                        <input type="text" name="address" placeholder="Street address" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>City *</label>
+                            <input type="text" name="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label>ZIP Code *</label>
+                            <input type="text" name="zipCode" required>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 2rem 0;">
+
+                <!-- Payment Method -->
+                <div class="form-section">
+                    <h3><i class="fas fa-wallet"></i> Payment Method</h3>
+                    <div class="payment-methods">
+                        <label class="payment-option selected">
+                            <input type="radio" name="paymentMethod" value="card" checked>
+                            <i class="fas fa-credit-card" style="font-size: 1.5rem; display: block; margin-bottom: 0.5rem;"></i>
+                            Credit/Debit Card
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="wallet">
+                            <i class="fas fa-mobile-alt" style="font-size: 1.5rem; display: block; margin-bottom: 0.5rem;"></i>
+                            Digital Wallet
+                        </label>
+                    </div>
+
+                    <div id="cardPayment" style="margin-top: 1.5rem;">
+                        <div class="form-group">
+                            <label>Cardholder Name *</label>
+                            <input type="text" name="cardholderName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Card Number *</label>
+                            <input type="text" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Expiry Date *</label>
+                                <input type="text" name="expiryDate" placeholder="MM/YY" maxlength="5" required>
+                            </div>
+                            <div class="form-group">
+                                <label>CVV *</label>
+                                <input type="text" name="cvv" placeholder="123" maxlength="3" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 2rem 0;">
+
+                <!-- Delivery Options -->
+                <div class="form-section">
+                    <h3><i class="fas fa-truck"></i> Delivery Options</h3>
+                    <div class="form-group">
+                        <label>
+                            <input type="radio" name="deliveryOption" value="express" checked>
+                            <strong>Express Delivery (30 mins)</strong> - Free above ₵50
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="radio" name="deliveryOption" value="standard">
+                            <strong>Standard Delivery (1-2 hours)</strong> - $1.99
+                        </label>
+                    </div>
+                </div>
+
+                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 2rem 0;">
+
+                <!-- Delivery Instructions -->
+                <div class="form-section">
+                    <h3><i class="fas fa-sticky-note"></i> Delivery Instructions (Optional)</h3>
+                    <div class="form-group">
+                        <textarea name="instructions" placeholder="e.g., Leave at door, Ring doorbell twice" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; font-family: inherit; resize: vertical; min-height: 100px;"></textarea>
+                    </div>
+                </div>
+
+                <!-- Terms & Conditions -->
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="terms" required>
+                        I agree to the <a href="#" style="color: var(--primary-color); text-decoration: none;">Terms & Conditions</a> and <a href="#" style="color: var(--primary-color); text-decoration: none;">Privacy Policy</a>
+                    </label>
+                </div>
+            </form>
+
+            <!-- Order Summary -->
+            <div class="order-summary" id="orderSummary">
+                <!-- Summary will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container-main">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>CEMOVIK ENTERPRISE</h4>
+                    <p>Your trusted online marketplace for premium products. Quality and reliability delivered everywhere.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CEMOVIK ENTERPRISE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script>
+        function renderOrderSummary() {
+            const cart = getCart();
+            const orderSummary = document.getElementById('orderSummary');
+            
+            let summaryHTML = '<h3 style="margin-bottom: 1.5rem;"><i class="fas fa-receipt"></i> Order Summary</h3>';
+            
+            let subtotal = 0;
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                summaryHTML += `
+                    <div class="summary-item">
+                        <span>${item.name} (x${item.quantity})</span>
+                        <span>₵${itemTotal.toFixed(2)}</span>
+                    </div>
+                `;
+            });
+
+            const deliveryFee = subtotal > 50 ? 0 : 1.99;
+            const tax = (subtotal * 0.08).toFixed(2);
+            const total = (subtotal + deliveryFee + parseFloat(tax)).toFixed(2);
+
+            summaryHTML += `
+                <div class="summary-item">
+                    <span>Subtotal</span>
+                    <span>₵${subtotal.toFixed(2)}</span>
+                </div>
+                <div class="summary-item">
+                    <span>Delivery</span>
+                    <span>${deliveryFee === 0 ? 'FREE' : '₵' + deliveryFee.toFixed(2)}</span>
+                </div>
+                <div class="summary-item">
+                    <span>Tax (8%)</span>
+                    <span>$${tax}</span>
+                </div>
+                <div class="summary-item total">
+                    <span>Total</span>
+                    <span>$${total}</span>
+                </div>
+                <div class="delivery-info">
+                    <i class="fas fa-info-circle"></i>
+                    <strong>Delivery in 30 minutes</strong> or less! Fresh groceries guaranteed.
+                </div>
+                <button type="submit" form="checkoutForm" class="place-order-btn"><i class="fas fa-check-circle"></i> Place Order</button>
+            `;
+
+            orderSummary.innerHTML = summaryHTML;
+        }
+
+        // Handle payment method change
+        document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.querySelectorAll('.payment-option').forEach(el => el.classList.remove('selected'));
+                this.closest('.payment-option').classList.add('selected');
+            });
+        });
+
+        // Handle form submission
+        document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const cart = getCart();
+            
+            if (cart.length === 0) {
+                alert('Your cart is empty. Please add items before checking out.');
+                return;
+            }
+            
+            const formData = new FormData(this);
+            const order = {
+                orderNo: 'ORD-' + Date.now(),
+                date: new Date().toLocaleString(),
+                customer: formData.get('fullName'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                address: formData.get('address'),
+                city: formData.get('city'),
+                zipCode: formData.get('zipCode'),
+                paymentMethod: formData.get('paymentMethod'),
+                deliveryOption: formData.get('deliveryOption'),
+                instructions: formData.get('instructions'),
+                items: cart,
+                status: 'confirmed'
+            };
+
+            // Create product list summary for WhatsApp
+            let productSummary = 'CEMOVIK ENTERPRISE ORDER\n\n';
+            productSummary += 'Customer: ' + order.customer + '\n';
+            productSummary += 'Email: ' + order.email + '\n';
+            productSummary += 'Phone: ' + order.phone + '\n';
+            productSummary += 'Address: ' + order.address + ', ' + order.city + '\n';
+            productSummary += '\nPRODUCTS:\n';
+            
+            let itemNumber = 1;
+            let subtotal = 0;
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                productSummary += itemNumber + '. ' + item.name + ', Entire package, ' + item.quantity + '\n';
+                itemNumber++;
+            });
+            
+            const deliveryFee = subtotal > 50 ? 0 : 1.99;
+            const tax = parseFloat((subtotal * 0.08).toFixed(2));
+            const total = parseFloat((subtotal + deliveryFee + tax).toFixed(2));
+            
+            productSummary += '\nSubtotal: ₵' + subtotal.toFixed(2) + '\n';
+            productSummary += 'Delivery: ' + (deliveryFee === 0 ? 'FREE' : '₵' + deliveryFee.toFixed(2)) + '\n';
+            productSummary += 'Tax: ₵' + tax.toFixed(2) + '\n';
+            productSummary += 'TOTAL: ₵' + total.toFixed(2) + '\n';
+            productSummary += '\nDelivery Instructions: ' + (order.instructions || 'None') + '\n';
+
+            // Save order
+            localStorage.setItem('lastOrder', JSON.stringify(order));
+            
+            // Clear cart
+            localStorage.removeItem('groceryCart');
+            
+            // Encode message for WhatsApp URL
+            const encodedMessage = encodeURIComponent(productSummary);
+            const whatsappURL = `https://wa.me/233598868299?text=${encodedMessage}`;
+            
+            // Open WhatsApp
+            window.open(whatsappURL, '_blank');
+            
+            // Show confirmation message
+            alert('Opening WhatsApp to confirm your order...\\nOrder No: ' + order.orderNo);
+            
+            // Redirect to home after a delay
+            setTimeout(() => {
+                window.location.href = 'Home.html';
+            }, 2000);
+        });
+
+        // Format card number input
+        document.querySelector('input[name="cardNumber"]').addEventListener('input', function(e) {
+            this.value = this.value.replace(/\s/g, '').replace(/(\d{4})/g, '$1 ').trim();
+        });
+
+        // Format expiry date input
+        document.querySelector('input[name="expiryDate"]').addEventListener('input', function(e) {
+            let value = this.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            this.value = value;
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderOrderSummary();
+        });
+    </script>
+</body>
+</html>

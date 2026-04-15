@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | CEMOVIK ENTERPRISE</title>
+    <link rel="stylesheet" href="Home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .cart-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .cart-items {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+        .item-emoji {
+            font-size: 3rem;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-name {
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 0.3rem;
+        }
+
+        .item-price {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+
+        .item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .quantity-btn {
+            background: var(--light-color);
+            border: 1px solid var(--border-color);
+            padding: 0.3rem 0.5rem;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .quantity-input {
+            width: 50px;
+            padding: 0.3rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .item-total {
+            font-weight: 600;
+            color: var(--primary-color);
+            min-width: 100px;
+            text-align: right;
+        }
+
+        .remove-btn {
+            background: var(--danger-color);
+            color: white;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .remove-btn:hover {
+            background: #dc2626;
+        }
+
+        .cart-summary {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 2rem;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .summary-row.total {
+            border-top: 2px solid var(--border-color);
+            padding-top: 1rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: var(--transition);
+        }
+
+        .checkout-btn:hover {
+            background: var(--secondary-color);
+        }
+
+        .continue-shopping {
+            width: 100%;
+            padding: 0.75rem;
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .continue-shopping:hover {
+            background: var(--light-color);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .empty-cart i {
+            font-size: 4rem;
+            color: var(--gray-color);
+            margin-bottom: 1rem;
+        }
+
+        .empty-cart p {
+            color: var(--gray-color);
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .cart-container {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-summary {
+                position: static;
+            }
+
+            .cart-item {
+                flex-wrap: wrap;
+            }
+
+            .item-total {
+                width: 100%;
+                margin-top: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="nav-logo">
+                <a href="Home.html"><img src="CEMO logo.png" alt="CEMOVIK ENTERPRISE" class="logo-img"> CEMOVIK ENTERPRISE</a>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-bar" placeholder="Search products...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="nav-menu">
+                <a href="Home.html" class="nav-link">Home</a>
+                <div class="nav-dropdown">
+                    <a href="#" class="nav-link">Categories <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#" data-category="beauty">Beauty and Body Care</a>
+                        <a href="#" data-category="toiletries">Toiletries</a>
+                        <a href="#" data-category="alcohol">Alcohol</a>
+                        <a href="#" data-category="groceries">Groceries</a>
+                        <a href="#" data-category="ladies_wear">Ladies Wears</a>
+                        <a href="#" data-category="coolers">Chest Coolers</a>
+                        <a href="#" data-category="building">Building Materials</a>
+                        <a href="#" data-category="wigs">Wig Specialist</a>
+                    </div>
+                </div>
+                <a href="Signup/login.html" class="nav-link">Account</a>
+                <a href="delivery.html" class="nav-link">Delivery</a>
+                <a href="cart.html" class="nav-link cart-link"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count" id="cartCount">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Promo Banner -->
+    <div class="promo-banner">
+        <p>
+            <i class="fas fa-truck"></i> Fast Delivery Available | <i class="fas fa-clock"></i> Express delivery nationwide
+            <br>
+            <i class="fas fa-envelope"></i> <a href="mailto:cemovikent@gmail.com">cemovikent@gmail.com</a> |
+            <i class="fas fa-phone"></i> <a href="tel:+233598868299">+233 598 868 299</a> |
+            <i class="fab fa-whatsapp"></i> <a href="https://wa.me/233598868299?text=Hello%20%F0%9F%98%8A" target="_blank">WhatsApp</a>
+        </p>
+    </div>
+
+    <!-- Page Title -->
+    <section style="background: var(--light-color); padding: 2rem 0; border-bottom: 1px solid var(--border-color);">
+        <div class="container-main">
+            <h1 style="font-size: 2rem; margin: 0;"><i class="fas fa-shopping-bag"></i> Shopping Cart</h1>
+        </div>
+    </section>
+
+    <!-- Cart Content -->
+    <div class="container-main" style="padding: 2rem 0;">
+        <div class="cart-container" id="cartContainer">
+            <!-- Cart items will be populated here -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container-main">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>CEMOVIK ENTERPRISE</h4>
+                    <p>Your trusted online marketplace for premium products. Quality and reliability delivered everywhere.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: support@cemovik.com</p>
+                    <p>Phone: +1-800-CEMOVIK</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CEMOVIK ENTERPRISE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script>
+        function renderCart() {
+            const cart = getCart();
+            const cartContainer = document.getElementById('cartContainer');
+            
+            if (cart.length === 0) {
+                cartContainer.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h2>Your cart is empty</h2>
+                        <p>Start adding items to your cart to get started!</p>
+                        <a href="Home.html" class="btn-primary" style="display: inline-block;">Continue Shopping</a>
+                    </div>
+                `;
+                return;
+            }
+
+            let cartItemsHTML = '<div class="cart-items">';
+            let total = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                const packageType = item.packageType || 'entire'; // Default to 'entire' for existing items
+                const packageTypeText = packageType === 'entire' ? ' (Entire Package)' : ' (Pieces)';
+                
+                cartItemsHTML += `
+                    <div class="cart-item">
+                        <div class="item-emoji">${item.emoji}</div>
+                        <div class="item-details">
+                            <div class="item-name">${item.name}${packageTypeText}</div>
+                            <div class="item-price">₵${item.price.toFixed(2)} each</div>
+                            <div class="item-quantity">
+                                <button class="quantity-btn" onclick="updateQuantity(${item.id}, '${packageType}', ${item.quantity - 1})">−</button>
+                                <input type="number" class="quantity-input" value="${item.quantity}" onchange="updateQuantity(${item.id}, '${packageType}', this.value)">
+                                <button class="quantity-btn" onclick="updateQuantity(${item.id}, '${packageType}', ${item.quantity + 1})">+</button>
+                            </div>
+                        </div>
+                        <div class="item-total">₵${itemTotal.toFixed(2)}</div>
+                        <button class="remove-btn" onclick="removeFromCart(${item.id}, '${packageType}')"><i class="fas fa-trash"></i></button>
+                    </div>
+                `;
+            });
+
+            cartItemsHTML += '</div>';
+
+            const deliveryFee = 5.99;
+            const tax = (total * 0.08).toFixed(2);
+            const grandTotal = (total + deliveryFee + parseFloat(tax)).toFixed(2);
+
+            const summaryHTML = `
+                <div class="cart-summary">
+                    <h3 style="margin-bottom: 1.5rem;"><i class="fas fa-receipt"></i> Order Summary</h3>
+                    <div class="order-items-list" style="margin-bottom: 1rem;">
+                        ${cart.map(item => {
+                            const packageType = item.packageType === 'pieces' ? ' (Pieces)' : ' (Entire Package)';
+                            return `<div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #eee; font-size: 0.9rem;">
+                                <span>${item.name}${packageType} x${item.quantity}</span>
+                                <span>₵${(item.price * item.quantity).toFixed(2)}</span>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span>₵${total.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Delivery Fee:</span>
+                        <span>₵${deliveryFee.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax (8%):</span>
+                        <span>₵${tax}</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span>₵${grandTotal}</span>
+                    </div>
+                    <button class="checkout-btn" onclick="confirmOrder()"><i class="fab fa-whatsapp"></i> Confirm Order</button>
+                    <button class="continue-shopping" onclick="window.location.href='Home.html'"><i class="fas fa-arrow-left"></i> Continue Shopping</button>
+                </div>
+            `;
+
+            cartContainer.innerHTML = cartItemsHTML + summaryHTML;
+        }
+
+        function updateQuantity(itemId, packageType, newQuantity) {
+            newQuantity = parseInt(newQuantity);
+            if (newQuantity < 1) newQuantity = 1;
+            if (newQuantity > 999) newQuantity = 999;
+
+            const cart = getCart();
+            const item = cart.find(i => i.id === itemId && (i.packageType || 'entire') === packageType);
+            if (item) {
+                item.quantity = newQuantity;
+                saveCart(cart);
+                renderCart();
+            }
+        }
+
+        function removeFromCart(itemId, packageType) {
+            const cart = getCart();
+            const filtered = cart.filter(i => !(i.id === itemId && (i.packageType || 'entire') === packageType));
+            saveCart(filtered);
+            renderCart();
+        }
+
+        function confirmOrder() {
+            const cart = getCart();
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+
+            // Create product list summary for WhatsApp
+            let productSummary = 'CEMOVIK ENTERPRISE ORDER\n\n';
+            productSummary += 'PRODUCTS:\n';
+            
+            let itemNumber = 1;
+            let subtotal = 0;
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                const packageType = item.packageType === 'pieces' ? 'Pieces' : 'Entire Package';
+                productSummary += itemNumber + '. ' + item.name + ' (' + packageType + ') - Qty: ' + item.quantity + ' - ₵' + itemTotal.toFixed(2) + '\n';
+                itemNumber++;
+            });
+            
+            const deliveryFee = 5.99;
+            const tax = (subtotal * 0.08).toFixed(2);
+            const total = (subtotal + deliveryFee + parseFloat(tax)).toFixed(2);
+            
+            productSummary += '\nSubtotal: ₵' + subtotal.toFixed(2) + '\n';
+            productSummary += 'Delivery Fee: ₵' + deliveryFee.toFixed(2) + '\n';
+            productSummary += 'Tax (8%): ₵' + tax + '\n';
+            productSummary += 'TOTAL: ₵' + total + '\n';
+            productSummary += '\nPlease provide your delivery details and payment method.';
+
+            // Encode message for WhatsApp URL
+            const encodedMessage = encodeURIComponent(productSummary);
+            const whatsappURL = `https://wa.me/233598868299?text=${encodedMessage}`;
+            
+            // Open WhatsApp
+            window.open(whatsappURL, '_blank');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCart();
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>

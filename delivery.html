@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery | CEMOVIK ENTERPRISE</title>
+    <link rel="stylesheet" href="Home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .delivery-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .delivery-content {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .delivery-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .delivery-content h1 {
+            font-size: 2rem;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+        }
+
+        .delivery-content p {
+            color: var(--gray-color);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .contact-section {
+            background: var(--light-color);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 2rem;
+            text-align: left;
+        }
+
+        .contact-section h3 {
+            color: var(--text-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-right: 1.5rem;
+            min-width: 30px;
+        }
+
+        .contact-details {
+            flex: 1;
+        }
+
+        .contact-label {
+            font-weight: 600;
+            color: var(--text-color);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-value {
+            color: var(--gray-color);
+        }
+
+        .contact-value a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-value a:hover {
+            text-decoration: underline;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        .back-btn:hover {
+            background: var(--secondary-color);
+        }
+
+        /* Modal Popup */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 500px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .modal-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #ff6b6b;
+        }
+
+        .modal-content h2 {
+            color: var(--text-color);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .modal-content p {
+            color: var(--gray-color);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        .modal-btn {
+            padding: 0.75rem 2rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .modal-btn:hover {
+            background: var(--secondary-color);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="nav-logo">
+                <a href="Home.html"><img src="CEMO logo.png" alt="CEMOVIK ENTERPRISE" class="logo-img"> CEMOVIK ENTERPRISE</a>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-bar" placeholder="Search products...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="nav-menu">
+                <a href="Home.html" class="nav-link">Home</a>
+                <div class="nav-dropdown">
+                    <a href="#" class="nav-link">Categories <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#" data-category="beauty">Beauty and Body Care</a>
+                        <a href="#" data-category="toiletries">Toiletries</a>
+                        <a href="#" data-category="alcohol">Alcohol</a>
+                        <a href="#" data-category="groceries">Groceries</a>
+                        <a href="#" data-category="ladies_wear">Ladies Wears</a>
+                        <a href="#" data-category="coolers">Chest Coolers</a>
+                        <a href="#" data-category="building">Building Materials</a>
+                        <a href="#" data-category="wigs">Wig Specialist</a>
+                    </div>
+                </div>
+                <a href="Signup/login.html" class="nav-link">Account</a>
+                <a href="delivery.html" class="nav-link">Delivery</a>
+                <a href="cart.html" class="nav-link cart-link"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count" id="cartCount">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Promo Banner -->
+    <div class="promo-banner">
+        <p>
+            <i class="fas fa-info-circle"></i> Learn about our delivery services and contact us for more information
+            <br>
+            <i class="fas fa-envelope"></i> <a href="mailto:cemovikent@gmail.com">cemovikent@gmail.com</a> |
+            <i class="fas fa-phone"></i> <a href="tel:+233598868299">+233 598 868 299</a> |
+            <i class="fab fa-whatsapp"></i> <a href="https://wa.me/233598868299?text=Hello%20%F0%9F%98%8A" target="_blank">WhatsApp</a>
+        </p>
+    </div>
+
+    <!-- Page Title -->
+    <section style="background: var(--light-color); padding: 2rem 0; border-bottom: 1px solid var(--border-color);">
+        <div class="container-main">
+            <h1 style="font-size: 2rem; margin: 0;"><i class="fas fa-truck"></i> Delivery Services</h1>
+        </div>
+    </section>
+
+    <!-- Delivery Content -->
+    <div class="delivery-container">
+        <div class="delivery-content">
+            <div class="delivery-icon">🚚</div>
+            <h1>Delivery Information</h1>
+            <p>Thank you for your interest in our delivery services. Currently, our delivery services are being expanded to serve you better. We are working continuously to improve our service and reach you faster.</p>
+            
+            <div class="contact-section">
+                <h3><i class="fas fa-headset"></i> Contact Us</h3>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-details">
+                        <span class="contact-label">Email</span>
+                        <span class="contact-value"><a href="mailto:cemovikent@gmail.com">cemovikent@gmail.com</a></span>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">☎️</div>
+                    <div class="contact-details">
+                        <span class="contact-label">Phone (CEMOVIK ENT)</span>
+                        <span class="contact-value"><a href="tel:+233598868299">+233 598 868 299</a></span>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div class="contact-details">
+                        <span class="contact-label">WhatsApp</span>
+                        <span class="contact-value"><a href="https://wa.me/233598868299?text=Hello%20%F0%9F%98%8A" target="_blank">+233 598 868 299</a></span>
+                    </div>
+                </div>
+            </div>
+
+            <a href="Home.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        </div>
+    </div>
+
+    <!-- Delivery Not Available Modal -->
+    <div class="modal show" id="deliveryModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <h2>Delivery Not Available</h2>
+            <p>We are currently not offering delivery services at this time. However, you can still contact us through the information below to inquire about future availability or make special arrangements.</p>
+            <button class="modal-btn" onclick="closeModal()">Got it</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container-main">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>CEMOVIK ENTERPRISE</h4>
+                    <p>Your trusted online marketplace for premium products. Quality and reliability delivered everywhere.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CEMOVIK ENTERPRISE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="main.js"></script>
+    <script>
+        function closeModal() {
+            document.getElementById('deliveryModal').classList.remove('show');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('deliveryModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
